@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParScore – Golf for Good</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --surface: #1e1e28;
+  --surface2: #252530;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --text2: #9090a8;
+  --text3: #606075;
+  --accent: #c8f065;
+  --accent2: #a8e040;
+  --accentDim: rgba(200,240,101,0.12);
+  --blue: #6eb5ff;
+  --blueDim: rgba(110,181,255,0.12);
+  --coral: #ff7f5c;
+  --coralDim: rgba(255,127,92,0.12);
+  --purple: #b89cff;
+  --purpleDim: rgba(184,156,255,0.12);
+  --gold: #ffd166;
+  --goldDim: rgba(255,209,102,0.12);
+  --r: 10px;
+  --r2: 16px;
+  --font: 'DM Sans', sans-serif;
+  --head: 'Syne', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+.hidden { display: none !important; }
+button { font-family: var(--font); cursor: pointer; border: none; outline: none; }
+input, select, textarea { font-family: var(--font); }
+
+/* NAV */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.92); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-family: var(--head); font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+.nav-logo span { color: var(--text2); font-weight: 400; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-btn { padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+.nav-btn-ghost { background: transparent; color: var(--text2); border: 1px solid transparent; }
+.nav-btn-ghost:hover { color: var(--text); background: var(--surface); }
+.nav-btn-solid { background: var(--accent); color: #0a0a0f; border: 1px solid var(--accent); }
+.nav-btn-solid:hover { background: var(--accent2); }
+.nav-badge { font-size: 11px; padding: 2px 8px; background: var(--accentDim); color: var(--accent); border-radius: 20px; border: 1px solid rgba(200,240,101,0.2); }
+
+/* SCREENS */
+.screen { display: none; min-height: calc(100vh - 57px); }
+.screen.active { display: block; }
+
+/* LANDING */
+.hero { padding: 80px 28px 60px; max-width: 960px; margin: 0 auto; text-align: center; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accentDim); border: 1px solid rgba(200,240,101,0.2); padding: 5px 14px; border-radius: 20px; margin-bottom: 28px; }
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero h1 { font-family: var(--head); font-size: clamp(36px,7vw,72px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { font-size: 18px; color: var(--text2); max-width: 520px; margin: 0 auto 36px; font-weight: 300; line-height: 1.65; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: var(--accent); color: #0a0a0f; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: all 0.2s; border: 2px solid var(--accent); }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--text); padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 500; transition: all 0.2s; border: 1px solid var(--border2); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.stats-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 40px 0 0; }
+.stat-cell { background: var(--bg); padding: 28px 20px; text-align: center; }
+.stat-num { font-family: var(--head); font-size: 32px; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.features-section { padding: 60px 28px; max-width: 960px; margin: 0 auto; }
+.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 16px; }
+.section-title { font-family: var(--head); font-size: clamp(24px,4vw,40px); font-weight: 700; letter-spacing: -1px; margin-bottom: 40px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 16px; }
+.feat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px; transition: border-color 0.2s; }
+.feat-card:hover { border-color: var(--border2); }
+.feat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+.feat-title { font-family: var(--head); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.feat-desc { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+.how-section { padding: 60px 28px; background: var(--bg2); }
+.how-inner { max-width: 960px; margin: 0 auto; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 24px; margin-top: 40px; }
+.step { position: relative; }
+.step-num { font-family: var(--head); font-size: 48px; font-weight: 800; color: var(--border2); line-height: 1; margin-bottom: 12px; }
+.step-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.step-desc { font-size: 13px; color: var(--text2); }
+
+.charity-section { padding: 60px 28px; max-width: 960px; margin: 0 auto; }
+.charity-spotlight { background: linear-gradient(135deg, var(--surface) 0%, rgba(200,240,101,0.06) 100%); border: 1px solid rgba(200,240,101,0.2); border-radius: var(--r2); padding: 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.charity-img { width: 80px; height: 80px; border-radius: 12px; background: var(--accentDim); display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; }
+.charity-info h3 { font-family: var(--head); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.charity-info p { font-size: 13px; color: var(--text2); margin-bottom: 12px; }
+.charity-tag { display: inline-block; font-size: 11px; padding: 3px 10px; background: var(--accentDim); color: var(--accent); border-radius: 20px; margin-right: 6px; }
+
+/* AUTH */
+.auth-wrap { max-width: 440px; margin: 60px auto; padding: 0 20px; }
+.auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 36px; }
+.auth-title { font-family: var(--head); font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.auth-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+.form-input { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--r); padding: 11px 14px; color: var(--text); font-size: 14px; transition: border-color 0.2s; }
+.form-input:focus { outline: none; border-color: var(--accent); }
+.form-select { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--r); padding: 11px 14px; color: var(--text); font-size: 14px; }
+.form-select option { background: var(--bg3); }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.plan-card { background: var(--bg3); border: 2px solid var(--border); border-radius: var(--r); padding: 16px; cursor: pointer; transition: all 0.2s; }
+.plan-card.selected { border-color: var(--accent); background: var(--accentDim); }
+.plan-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.plan-price { font-family: var(--head); font-size: 22px; font-weight: 800; color: var(--accent); }
+.plan-price span { font-size: 13px; color: var(--text2); font-family: var(--font); font-weight: 400; }
+.plan-badge { font-size: 10px; padding: 2px 8px; background: var(--goldDim); color: var(--gold); border-radius: 20px; margin-top: 6px; display: inline-block; }
+.auth-link { text-align: center; font-size: 13px; color: var(--text2); margin-top: 16px; }
+.auth-link a { color: var(--accent); cursor: pointer; text-decoration: none; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text3); font-size: 12px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* DASHBOARD */
+.dash-layout { display: flex; min-height: calc(100vh - 57px); }
+.sidebar { width: 220px; flex-shrink: 0; background: var(--bg2); border-right: 1px solid var(--border); padding: 20px 12px; }
+.sidebar-user { padding: 12px; margin-bottom: 20px; }
+.sidebar-avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--accentDim); border: 1px solid rgba(200,240,101,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; color: var(--accent); font-size: 16px; margin-bottom: 8px; }
+.sidebar-name { font-size: 14px; font-weight: 500; }
+.sidebar-email { font-size: 11px; color: var(--text3); }
+.sidebar-sub-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 8px; background: var(--accentDim); color: var(--accent); border-radius: 20px; margin-top: 6px; }
+.sidebar-sub-status::before { content:''; width:5px; height:5px; background:var(--accent); border-radius:50%; }
+.nav-section { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); padding: 0 12px; margin-bottom: 6px; margin-top: 16px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; color: var(--text2); cursor: pointer; transition: all 0.15s; margin-bottom: 2px; }
+.nav-item:hover { background: var(--surface); color: var(--text); }
+.nav-item.active { background: var(--accentDim); color: var(--accent); font-weight: 500; }
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+.dash-content { flex: 1; padding: 28px; overflow-y: auto; }
+.page-header { margin-bottom: 24px; }
+.page-title { font-family: var(--head); font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+.page-sub { font-size: 14px; color: var(--text2); margin-top: 4px; }
+.cards-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 12px; margin-bottom: 20px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px; }
+.sc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 8px; }
+.sc-value { font-family: var(--head); font-size: 26px; font-weight: 800; }
+.sc-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px; margin-bottom: 16px; }
+.section-card-title { font-family: var(--head); font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+.badge-green { background: rgba(100,200,80,0.15); color: #7dd56f; }
+.badge-blue { background: var(--blueDim); color: var(--blue); }
+.badge-coral { background: var(--coralDim); color: var(--coral); }
+.badge-gold { background: var(--goldDim); color: var(--gold); }
+.badge-purple { background: var(--purpleDim); color: var(--purple); }
+.badge-gray { background: rgba(255,255,255,0.05); color: var(--text3); }
+
+/* SCORES */
+.score-list { display: flex; flex-direction: column; gap: 8px; }
+.score-row { display: flex; align-items: center; gap: 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+.score-rank { font-size: 11px; color: var(--text3); width: 20px; }
+.score-ball { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 800; font-size: 18px; flex-shrink: 0; }
+.score-info { flex: 1; }
+.score-val { font-family: var(--head); font-size: 20px; font-weight: 800; }
+.score-date { font-size: 12px; color: var(--text3); }
+.score-tag { font-size: 11px; }
+.score-input-group { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.score-input-group .form-input { max-width: 100px; }
+.score-number-input { width: 80px; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--r); padding: 11px 14px; color: var(--text); font-size: 20px; font-family: var(--head); font-weight: 800; text-align: center; }
+
+/* DRAW */
+.draw-card { background: linear-gradient(135deg, var(--surface) 0%, rgba(110,181,255,0.06) 100%); border: 1px solid rgba(110,181,255,0.2); border-radius: var(--r2); padding: 28px; margin-bottom: 16px; }
+.draw-numbers { display: flex; gap: 12px; justify-content: center; margin: 24px 0; flex-wrap: wrap; }
+.draw-ball { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 20px; font-weight: 800; border: 2px solid var(--border2); transition: all 0.3s; }
+.draw-ball.match { background: var(--accentDim); border-color: var(--accent); color: var(--accent); transform: scale(1.1); }
+.draw-ball.no-match { background: var(--bg3); color: var(--text3); }
+.draw-ball.pending { background: var(--bg3); border-style: dashed; color: var(--text3); animation: ballPulse 1.5s infinite; }
+@keyframes ballPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+.pool-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.pool-tier { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; text-align: center; }
+.pool-name { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+.pool-amount { font-family: var(--head); font-size: 22px; font-weight: 800; }
+.pool-share { font-size: 11px; color: var(--text3); }
+.jackpot-banner { background: linear-gradient(135deg, var(--goldDim), var(--coralDim)); border: 1px solid rgba(255,209,102,0.3); border-radius: var(--r2); padding: 20px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.jackpot-icon { font-size: 32px; }
+.jackpot-info .label { font-size: 12px; color: var(--text2); }
+.jackpot-info .amount { font-family: var(--head); font-size: 28px; font-weight: 800; color: var(--gold); }
+
+/* CHARITY */
+.charity-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 14px; }
+.charity-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--r2); padding: 20px; cursor: pointer; transition: all 0.2s; }
+.charity-card:hover { border-color: var(--border2); }
+.charity-card.selected { border-color: var(--accent); background: var(--accentDim); }
+.charity-card-img { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
+.charity-card-name { font-family: var(--head); font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.charity-card-desc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 10px; }
+.charity-raised { font-size: 12px; color: var(--accent); font-weight: 500; }
+.contribution-slider-wrap { margin: 20px 0; }
+.contrib-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: var(--text2); }
+.contrib-pct { font-family: var(--head); font-size: 24px; font-weight: 800; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+/* ADMIN */
+.admin-tab-row { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.admin-tab { padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--bg3); color: var(--text2); border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; }
+.admin-tab.active { background: var(--accentDim); color: var(--accent); border-color: rgba(200,240,101,0.3); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+td:first-child { color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.action-btn { padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.action-approve { background: rgba(100,200,80,0.1); color: #7dd56f; border: 1px solid rgba(100,200,80,0.2); }
+.action-reject { background: var(--coralDim); color: var(--coral); border: 1px solid rgba(255,127,92,0.2); }
+.action-view { background: var(--blueDim); color: var(--blue); border: 1px solid rgba(110,181,255,0.2); }
+.draw-config { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.toggle-label { font-size: 14px; }
+.toggle-sub { font-size: 12px; color: var(--text3); }
+.toggle { width: 44px; height: 24px; background: var(--bg3); border-radius: 12px; position: relative; cursor: pointer; transition: background 0.2s; border: 1px solid var(--border2); flex-shrink: 0; }
+.toggle.on { background: var(--accent); border-color: var(--accent); }
+.toggle::after { content:''; width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: left 0.2s; }
+.toggle.on::after { left: 22px; }
+.run-draw-btn { width: 100%; padding: 16px; background: var(--accent); color: #0a0a0f; border-radius: var(--r); font-family: var(--head); font-size: 16px; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; margin-top: 12px; letter-spacing: -0.3px; }
+.run-draw-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.sim-btn { width: 100%; padding: 12px; background: var(--blueDim); color: var(--blue); border-radius: var(--r); font-size: 14px; font-weight: 500; border: 1px solid rgba(110,181,255,0.2); cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; }
+.anal-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px; }
+.anal-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 8px; }
+.anal-value { font-family: var(--head); font-size: 28px; font-weight: 800; }
+.anal-change { font-size: 12px; color: #7dd56f; margin-top: 4px; }
+.progress-ring { text-align: center; margin: 20px 0; }
+.charity-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.charity-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+/* WINNER VERIFICATION */
+.verification-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px; margin-bottom: 12px; }
+.verif-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.verif-avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--purpleDim); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; color: var(--purple); }
+.verif-name { font-weight: 500; font-size: 15px; }
+.verif-match { font-size: 12px; color: var(--text3); }
+.verif-scores { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.verif-score-pill { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 500; }
+.verif-score-pill.matched { background: var(--accentDim); border-color: rgba(200,240,101,0.3); color: var(--accent); }
+.verif-actions { display: flex; gap: 8px; }
+
+/* PRIZE PAGE */
+.prize-section { padding: 60px 28px; max-width: 960px; margin: 0 auto; }
+.prize-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; margin-top: 30px; }
+.prize-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r2); padding: 28px; text-align: center; transition: border-color 0.2s; }
+.prize-card:hover { border-color: var(--border2); }
+.prize-card.featured { border-color: rgba(255,209,102,0.3); background: linear-gradient(135deg, var(--surface) 0%, var(--goldDim) 100%); }
+.prize-match { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 8px; }
+.prize-amount { font-family: var(--head); font-size: 36px; font-weight: 800; margin-bottom: 4px; }
+.prize-share { font-size: 13px; color: var(--text2); }
+
+/* TOASTS & MODALS */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--r2); padding: 14px 18px; font-size: 14px; max-width: 320px; z-index: 999; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); animation: slideIn 0.3s ease; }
+.toast.success { border-color: rgba(100,200,80,0.3); }
+.toast.error { border-color: rgba(255,127,92,0.3); }
+@keyframes slideIn { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+/* UTIL */
+.flex { display: flex; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.w-full { width: 100%; }
+.mb-4 { margin-bottom: 16px; }
+.mb-2 { margin-bottom: 8px; }
+.text-sm { font-size: 13px; }
+.text-muted { color: var(--text2); }
+.text-accent { color: var(--accent); }
+.font-bold { font-family: var(--head); font-weight: 700; }
+.separator { height: 1px; background: var(--border); margin: 20px 0; }
+
+@media(max-width:640px){
+  .dash-layout { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
+  .sidebar-user { display: none; }
+  .pool-grid { grid-template-columns: 1fr; }
+  .draw-config { grid-template-columns: 1fr; }
+}
+</style>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Par<span>Score</span></div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-btn nav-btn-ghost" onclick="showScreen('login')">Sign in</button>
+    <button class="nav-btn nav-btn-solid" onclick="showScreen('signup')">Get started</button>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div id="screen-landing" class="screen active">
+  <div class="hero">
+    <div class="hero-eyebrow">Live draw this Sunday</div>
+    <h1>Golf. Win.<br><em>Give back.</em></h1>
+    <p>Track your Stableford scores, enter monthly prize draws, and support the charity you care about — all in one place.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showScreen('signup')">Start for £9.99/mo</button>
+      <button class="btn-outline" onclick="showScreen('landing'); scrollTo('.how-section')">See how it works</button>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-cell"><div class="stat-num">2,841</div><div class="stat-label">Active members</div></div>
+    <div class="stat-cell"><div class="stat-num">£84,230</div><div class="stat-label">Prize pool</div></div>
+    <div class="stat-cell"><div class="stat-num">£22,100</div><div class="stat-label">Donated to charity</div></div>
+    <div class="stat-cell"><div class="stat-num">47</div><div class="stat-label">Charities supported</div></div>
+  </div>
+
+  <div class="how-section">
+    <div class="how-inner">
+      <div class="section-label">How it works</div>
+      <div class="section-title">Three steps to <em style="font-style:normal;color:var(--accent)">win & give</em></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-title">Subscribe & pick a charity</div><div class="step-desc">10% of your subscription goes straight to the cause you choose. Increase it any time.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-title">Log your Stableford scores</div><div class="step-desc">Enter your last 5 rounds. Your scores become your draw numbers — the better you play, the more unique your entry.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-title">Win the monthly draw</div><div class="step-desc">Match 3, 4, or all 5 numbers in our monthly draw. Jackpot rolls over if unclaimed.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <div class="section-label">Platform features</div>
+    <div class="section-title">Everything you need</div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon" style="background:var(--accentDim)">⛳</div><div class="feat-title">Score tracking</div><div class="feat-desc">Rolling 5-score Stableford log. Dates, history, and instant entry into each draw.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:var(--goldDim)">🏆</div><div class="feat-title">Monthly draw</div><div class="feat-desc">3/4/5-number match tiers. Growing jackpot that rolls over until claimed.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:var(--blueDim)">💙</div><div class="feat-title">Charity giving</div><div class="feat-desc">Choose your cause. Set your contribution. See exactly how much you've donated.</div></div>
+      <div class="feat-card"><div class="feat-icon" style="background:var(--purpleDim)">📊</div><div class="feat-title">Your dashboard</div><div class="feat-desc">Subscription status, score history, draw results, and prize tracking in one place.</div></div>
+    </div>
+  </div>
+
+  <div class="charity-section">
+    <div class="section-label">Spotlight charity</div>
+    <div class="section-title">This month's featured cause</div>
+    <div class="charity-spotlight">
+      <div class="charity-img">🌍</div>
+      <div class="charity-info">
+        <h3>Golf for Life Foundation</h3>
+        <p>Bringing junior golf programmes to underserved communities across the UK. Every round you play funds coaching hours for the next generation.</p>
+        <span class="charity-tag">Junior golf</span>
+        <span class="charity-tag">Community</span>
+        <span class="charity-tag">Education</span>
+      </div>
+      <div style="margin-left:auto;text-align:right;flex-shrink:0">
+        <div style="font-family:var(--head);font-size:28px;font-weight:800;color:var(--accent)">£4,210</div>
+        <div style="font-size:12px;color:var(--text2)">raised this month</div>
+        <button class="btn-primary" style="margin-top:12px;padding:10px 20px;font-size:13px" onclick="showScreen('signup')">Support this cause</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:60px 28px;border-top:1px solid var(--border)">
+    <div style="font-family:var(--head);font-size:clamp(22px,4vw,36px);font-weight:800;letter-spacing:-1px;margin-bottom:16px">Ready to play for good?</div>
+    <p style="color:var(--text2);margin-bottom:28px;font-size:15px">Join 2,841 golfers already making every round count.</p>
+    <button class="btn-primary" onclick="showScreen('signup')">Create your account</button>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="screen-signup" class="screen">
+  <div class="auth-wrap">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="nav-logo" style="font-size:24px;display:block;margin-bottom:6px">ParScore</div>
+      <div style="font-size:13px;color:var(--text2)">Golf. Win. Give back.</div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-title">Create account</div>
+      <div class="auth-sub">Start your free trial — no card required today.</div>
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <input class="form-input" type="text" placeholder="Jamie Robertson" id="su-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="jamie@example.com" id="su-email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Min 8 characters" id="su-pass">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Choose your plan</label>
+        <div class="plan-grid">
+          <div class="plan-card selected" id="plan-monthly" onclick="selectPlan('monthly')">
+            <div class="plan-name">Monthly</div>
+            <div class="plan-price">£9.99<span>/mo</span></div>
+          </div>
+          <div class="plan-card" id="plan-yearly" onclick="selectPlan('yearly')">
+            <div class="plan-name">Yearly</div>
+            <div class="plan-price">£89<span>/yr</span></div>
+            <div class="plan-badge">Save 26%</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Charity (you can change later)</label>
+        <select class="form-select">
+          <option>Golf for Life Foundation</option>
+          <option>Macmillan Cancer Support</option>
+          <option>Children in Need</option>
+          <option>Mind Mental Health</option>
+          <option>Local Hospice Network</option>
+        </select>
+      </div>
+      <button class="btn-primary w-full" style="margin-top:8px" onclick="doSignup()">Create account & subscribe</button>
+      <div class="auth-link">Already have an account? <a onclick="showScreen('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen">
+  <div class="auth-wrap">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="nav-logo" style="font-size:24px;display:block;margin-bottom:6px">ParScore</div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to your account.</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="jamie@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Your password">
+      </div>
+      <button class="btn-primary w-full" style="margin-top:8px" onclick="doLogin('user')">Sign in</button>
+      <div class="divider">or</div>
+      <button class="btn-outline w-full" onclick="doLogin('admin')" style="font-size:13px">Sign in as Admin (demo)</button>
+      <div class="auth-link">Don't have an account? <a onclick="showScreen('signup')">Sign up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div id="screen-dashboard" class="screen">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">JR</div>
+        <div class="sidebar-name">Jamie Robertson</div>
+        <div class="sidebar-email">jamie@example.com</div>
+        <div class="sidebar-sub-status">Active · Monthly</div>
+      </div>
+      <div class="nav-section">Main</div>
+      <div class="nav-item active" onclick="showDashTab('overview', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        Overview
+      </div>
+      <div class="nav-item" onclick="showDashTab('scores', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+        My Scores
+      </div>
+      <div class="nav-item" onclick="showDashTab('draw', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3v10"/><circle cx="8" cy="8" r="6"/></svg>
+        Draw &amp; Prizes
+      </div>
+      <div class="nav-item" onclick="showDashTab('charity', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13s-6-3.5-6-7a4 4 0 0 1 6-3.46A4 4 0 0 1 14 6c0 3.5-6 7-6 7z"/></svg>
+        Charity
+      </div>
+      <div class="nav-item" onclick="showDashTab('winnings', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14V9M8 14V5M11 14v-3M2 14h12"/></svg>
+        Winnings
+      </div>
+      <div class="nav-section">Account</div>
+      <div class="nav-item" onclick="logout()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M11 11l3-3-3-3M14 8H6"/></svg>
+        Sign out
+      </div>
+    </div>
+    <div class="dash-content">
+
+      <!-- OVERVIEW TAB -->
+      <div id="dashtab-overview" class="dash-tab">
+        <div class="page-header">
+          <div class="page-title">Good morning, Jamie 👋</div>
+          <div class="page-sub">Next draw: <strong>Sunday 6 April 2026</strong> · 3 days away</div>
+        </div>
+        <div class="cards-row">
+          <div class="summary-card"><div class="sc-label">Subscription</div><div class="sc-value" style="color:var(--accent);font-size:18px">Active</div><div class="sc-sub">Renews 1 May</div></div>
+          <div class="summary-card"><div class="sc-label">Scores entered</div><div class="sc-value">5/5</div><div class="sc-sub">Ready for draw</div></div>
+          <div class="summary-card"><div class="sc-label">Draws entered</div><div class="sc-value">7</div><div class="sc-sub">This year</div></div>
+          <div class="summary-card"><div class="sc-label">Total donated</div><div class="sc-value" style="color:var(--accent)">£11.99</div><div class="sc-sub">To your charity</div></div>
+        </div>
+        <div class="jackpot-banner">
+          <div class="jackpot-icon">🏆</div>
+          <div class="jackpot-info">
+            <div class="label">Current jackpot (5-match)</div>
+            <div class="amount">£33,692</div>
+          </div>
+          <button class="btn-outline" style="margin-left:auto;font-size:13px;padding:9px 18px" onclick="showDashTab('draw', document.querySelector('.nav-item:nth-child(4)'))">View draw →</button>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Your scores this month <span class="badge badge-green">All 5 entered</span></div>
+          <div class="score-list">
+            <div class="score-row"><div class="score-rank">#1</div><div class="score-ball" style="background:var(--accentDim);color:var(--accent)">34</div><div class="score-info"><div class="score-val">34</div><div class="score-date">28 Mar 2026</div></div><span class="badge badge-green">Latest</span></div>
+            <div class="score-row"><div class="score-rank">#2</div><div class="score-ball" style="background:var(--blueDim);color:var(--blue)">28</div><div class="score-info"><div class="score-val">28</div><div class="score-date">21 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#3</div><div class="score-ball" style="background:var(--purpleDim);color:var(--purple)">31</div><div class="score-info"><div class="score-val">31</div><div class="score-date">14 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#4</div><div class="score-ball" style="background:var(--goldDim);color:var(--gold)">22</div><div class="score-info"><div class="score-val">22</div><div class="score-date">7 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#5</div><div class="score-ball" style="background:var(--coralDim);color:var(--coral)">19</div><div class="score-info"><div class="score-val">19</div><div class="score-date">1 Mar 2026</div></div><span class="badge badge-gray">Oldest</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCORES TAB -->
+      <div id="dashtab-scores" class="dash-tab hidden">
+        <div class="page-header">
+          <div class="page-title">My Scores</div>
+          <div class="page-sub">Your 5 most recent Stableford scores. The oldest is replaced when you add a new one.</div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Add new score</div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:end;flex-wrap:wrap" class="mb-4">
+            <div>
+              <label class="form-label">Score (1–45)</label>
+              <input class="score-number-input" type="number" min="1" max="45" value="30" id="new-score-val">
+            </div>
+            <div>
+              <label class="form-label">Date played</label>
+              <input class="form-input" type="date" value="2026-04-01" id="new-score-date">
+            </div>
+            <button class="btn-primary" onclick="addScore()">Add score</button>
+          </div>
+          <div style="font-size:12px;color:var(--text3)">Adding a new score will replace score #5 (oldest: 19 pts, 1 Mar 2026)</div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Score history <span class="badge badge-blue">5 scores</span></div>
+          <div class="score-list" id="score-history">
+            <div class="score-row"><div class="score-rank">#1</div><div class="score-ball" style="background:var(--accentDim);color:var(--accent)">34</div><div class="score-info"><div class="score-val">34 pts</div><div class="score-date">28 Mar 2026</div></div><span class="badge badge-green">Latest</span></div>
+            <div class="score-row"><div class="score-rank">#2</div><div class="score-ball" style="background:var(--blueDim);color:var(--blue)">28</div><div class="score-info"><div class="score-val">28 pts</div><div class="score-date">21 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#3</div><div class="score-ball" style="background:var(--purpleDim);color:var(--purple)">31</div><div class="score-info"><div class="score-val">31 pts</div><div class="score-date">14 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#4</div><div class="score-ball" style="background:var(--goldDim);color:var(--gold)">22</div><div class="score-info"><div class="score-val">22 pts</div><div class="score-date">7 Mar 2026</div></div></div>
+            <div class="score-row"><div class="score-rank">#5</div><div class="score-ball" style="background:var(--coralDim);color:var(--coral)">19</div><div class="score-info"><div class="score-val">19 pts</div><div class="score-date">1 Mar 2026</div></div><span class="badge badge-gray">Oldest · will be replaced</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAW TAB -->
+      <div id="dashtab-draw" class="dash-tab hidden">
+        <div class="page-header">
+          <div class="page-title">Draw &amp; Prizes</div>
+          <div class="page-sub">Monthly draw — next run: Sunday 6 April 2026</div>
+        </div>
+        <div class="jackpot-banner">
+          <div class="jackpot-icon">🏆</div>
+          <div class="jackpot-info">
+            <div class="label">Jackpot (5-number match) — rolled over 2 months</div>
+            <div class="amount">£33,692</div>
+          </div>
+        </div>
+        <div class="draw-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div style="font-family:var(--head);font-size:16px;font-weight:700">Last draw result — March 2026</div>
+            <span class="badge badge-blue">Published</span>
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:4px">Drawn: 2 Mar 2026</div>
+          <div class="draw-numbers" id="draw-result-balls">
+            <div class="draw-ball match">28</div>
+            <div class="draw-ball no-match">15</div>
+            <div class="draw-ball match">31</div>
+            <div class="draw-ball no-match">7</div>
+            <div class="draw-ball match">34</div>
+          </div>
+          <div style="text-align:center;font-size:13px;color:var(--text2)">Your scores: 34, 28, 31, 22, 19 — <strong style="color:var(--accent)">3 matches!</strong></div>
+          <div style="text-align:center;margin-top:12px"><span class="badge badge-gold" style="font-size:13px;padding:6px 16px">🎉 3-match winner — £ prize pending verification</span></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Prize pool — April 2026</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Based on 2,841 active subscribers × £9.99/mo</div>
+          <div class="pool-grid">
+            <div class="pool-tier">
+              <div class="pool-name">5-Number Match</div>
+              <div class="pool-amount" style="color:var(--gold)">£33,692</div>
+              <div class="pool-share">40% · Jackpot rollover</div>
+            </div>
+            <div class="pool-tier">
+              <div class="pool-name">4-Number Match</div>
+              <div class="pool-amount" style="color:var(--blue)">£29,481</div>
+              <div class="pool-share">35% of pool</div>
+            </div>
+            <div class="pool-tier">
+              <div class="pool-name">3-Number Match</div>
+              <div class="pool-amount" style="color:var(--purple)">£21,058</div>
+              <div class="pool-share">25% of pool</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Your draw entry</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Your scores automatically become your draw numbers.</div>
+          <div class="draw-numbers">
+            <div class="draw-ball match">34</div>
+            <div class="draw-ball match">28</div>
+            <div class="draw-ball match">31</div>
+            <div class="draw-ball no-match">22</div>
+            <div class="draw-ball no-match">19</div>
+          </div>
+          <div style="text-align:center;font-size:12px;color:var(--text3)">5 numbers entered · draw on 6 Apr 2026</div>
+        </div>
+      </div>
+
+      <!-- CHARITY TAB -->
+      <div id="dashtab-charity" class="dash-tab hidden">
+        <div class="page-header">
+          <div class="page-title">Charity</div>
+          <div class="page-sub">Choose your cause and set your contribution level.</div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Your contribution</div>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <div>
+              <div class="sc-label">Monthly donation</div>
+              <div style="font-family:var(--head);font-size:32px;font-weight:800;color:var(--accent)" id="contrib-display">£1.20</div>
+              <div style="font-size:12px;color:var(--text3)">12% of £9.99</div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <div class="contribution-slider-wrap">
+                <div class="contrib-label"><span>Contribution percentage</span><span class="contrib-pct" id="contrib-pct-label">12%</span></div>
+                <input type="range" min="10" max="50" value="12" id="contrib-slider" oninput="updateContrib(this.value)">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>10% (min)</span><span>50%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Select your charity</div>
+          <div style="margin-bottom:16px"><input class="form-input" type="text" placeholder="Search charities..." style="max-width:300px"></div>
+          <div class="charity-grid" id="charity-list"></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Make an independent donation</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:16px">One-time donation, not tied to gameplay or subscription.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-outline" style="font-size:13px;padding:9px 18px">£5</button>
+            <button class="btn-outline" style="font-size:13px;padding:9px 18px">£10</button>
+            <button class="btn-outline" style="font-size:13px;padding:9px 18px">£25</button>
+            <button class="btn-outline" style="font-size:13px;padding:9px 18px">£50</button>
+            <button class="btn-primary" style="font-size:13px;padding:9px 18px" onclick="showToast('Donation processed! Thank you 💚','success')">Donate custom amount</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINNINGS TAB -->
+      <div id="dashtab-winnings" class="dash-tab hidden">
+        <div class="page-header">
+          <div class="page-title">Winnings</div>
+          <div class="page-sub">Your prize history and payout status.</div>
+        </div>
+        <div class="cards-row">
+          <div class="summary-card"><div class="sc-label">Total won</div><div class="sc-value" style="color:var(--gold)">£340</div><div class="sc-sub">Lifetime</div></div>
+          <div class="summary-card"><div class="sc-label">Pending payout</div><div class="sc-value" style="color:var(--coral)">£210</div><div class="sc-sub">Awaiting verification</div></div>
+          <div class="summary-card"><div class="sc-label">Paid out</div><div class="sc-value" style="color:var(--accent)">£130</div><div class="sc-sub">In your account</div></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Prize history</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Draw</th><th>Match</th><th>Prize</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>March 2026</td><td>3-number match</td><td style="color:var(--accent);font-weight:500">£210</td><td><span class="badge badge-gold">Pending</span></td><td><button class="action-btn action-view" onclick="showToast('Upload your score screenshot to verify','')">Upload proof</button></td></tr>
+                <tr><td>November 2025</td><td>3-number match</td><td style="color:var(--accent);font-weight:500">£130</td><td><span class="badge badge-green">Paid</span></td><td><button class="action-btn action-view">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Upload verification proof</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:16px">Upload a screenshot of your scores from the golf platform to verify your March 2026 prize.</div>
+          <div style="border:2px dashed var(--border2);border-radius:var(--r2);padding:32px;text-align:center;cursor:pointer" onclick="showToast('Proof uploaded! Under review within 24 hours.','success')">
+            <div style="font-size:32px;margin-bottom:8px">📎</div>
+            <div style="font-size:14px;color:var(--text2)">Click to upload screenshot</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:4px">PNG, JPG or PDF · max 10MB</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="screen-admin" class="screen">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" style="background:var(--coralDim);border-color:rgba(255,127,92,0.3)">
+          <span style="color:var(--coral)">AD</span>
+        </div>
+        <div class="sidebar-name">Admin Panel</div>
+        <div class="sidebar-email">admin@parscore.co</div>
+        <div style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 8px;background:var(--coralDim);color:var(--coral);border-radius:20px;margin-top:6px">Admin</div>
+      </div>
+      <div class="nav-section">Management</div>
+      <div class="nav-item active" onclick="showAdminTab('analytics', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14V9M8 14V5M11 14v-3M2 14h12"/></svg>
+        Analytics
+      </div>
+      <div class="nav-item" onclick="showAdminTab('users', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.31 2.69-6 6-6s6 2.69 6 6"/></svg>
+        Users
+      </div>
+      <div class="nav-item" onclick="showAdminTab('draw-mgmt', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 1.5"/></svg>
+        Draw mgmt
+      </div>
+      <div class="nav-item" onclick="showAdminTab('charities', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13s-6-3.5-6-7a4 4 0 0 1 6-3.46A4 4 0 0 1 14 6c0 3.5-6 7-6 7z"/></svg>
+        Charities
+      </div>
+      <div class="nav-item" onclick="showAdminTab('winners', this)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h8l1 5H3zM6 7v3m4-3v3M3 13h10"/></svg>
+        Winners
+      </div>
+      <div class="nav-section">Account</div>
+      <div class="nav-item" onclick="logout()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M11 11l3-3-3-3M14 8H6"/></svg>
+        Sign out
+      </div>
+    </div>
+    <div class="dash-content">
+
+      <!-- ANALYTICS -->
+      <div id="admintab-analytics" class="admin-tab-panel">
+        <div class="page-header">
+          <div class="page-title">Analytics</div>
+          <div class="page-sub">Platform overview — April 2026</div>
+        </div>
+        <div class="analytics-grid">
+          <div class="anal-card"><div class="anal-label">Total users</div><div class="anal-value">2,841</div><div class="anal-change">+124 this month</div></div>
+          <div class="anal-card"><div class="anal-label">Active subscribers</div><div class="anal-value">2,703</div><div class="anal-change">95.2% retention</div></div>
+          <div class="anal-card"><div class="anal-label">Prize pool (Apr)</div><div class="anal-value">£84.2k</div><div class="anal-change">+£1.2k vs Mar</div></div>
+          <div class="anal-card"><div class="anal-label">Charity total</div><div class="anal-value">£22.1k</div><div class="anal-change">Across 47 charities</div></div>
+          <div class="anal-card"><div class="anal-label">Monthly revenue</div><div class="anal-value">£26.9k</div><div class="anal-change">All plans</div></div>
+          <div class="anal-card"><div class="anal-label">Draws run</div><div class="anal-value">12</div><div class="anal-change">Since launch</div></div>
+        </div>
+        <div class="section-card" style="margin-top:16px">
+          <div class="section-card-title">Charity distribution (top 5)</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Golf for Life Foundation</span><span style="color:var(--accent)">£4,210</span></div><div class="charity-bar"><div class="charity-fill" style="width:38%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Macmillan Cancer Support</span><span style="color:var(--accent)">£3,840</span></div><div class="charity-bar"><div class="charity-fill" style="width:35%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Mind Mental Health</span><span style="color:var(--accent)">£2,920</span></div><div class="charity-bar"><div class="charity-fill" style="width:26%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Children in Need</span><span style="color:var(--accent)">£2,100</span></div><div class="charity-bar"><div class="charity-fill" style="width:19%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Local Hospice Network</span><span style="color:var(--accent)">£1,880</span></div><div class="charity-bar"><div class="charity-fill" style="width:17%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="admintab-users" class="admin-tab-panel hidden">
+        <div class="page-header">
+          <div class="page-title">User management</div>
+          <div class="page-sub">View, edit and manage all subscribers.</div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">All users <span class="badge badge-blue">2,841 total</span></div>
+          <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+            <input class="form-input" type="text" placeholder="Search by name or email..." style="flex:1;min-width:180px">
+            <select class="form-select" style="width:140px"><option>All plans</option><option>Monthly</option><option>Yearly</option></select>
+            <select class="form-select" style="width:140px"><option>All statuses</option><option>Active</option><option>Lapsed</option><option>Cancelled</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Scores</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>Jamie Robertson</td><td style="color:var(--text3)">jamie@example.com</td><td>Monthly</td><td><span class="badge badge-green">Active</span></td><td>5/5</td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Sarah Chen</td><td style="color:var(--text3)">s.chen@mail.com</td><td>Yearly</td><td><span class="badge badge-green">Active</span></td><td>5/5</td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Tom Brady</td><td style="color:var(--text3)">tbrady@golf.co</td><td>Monthly</td><td><span class="badge badge-coral">Lapsed</span></td><td>3/5</td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Priya Patel</td><td style="color:var(--text3)">priya.p@uk.com</td><td>Monthly</td><td><span class="badge badge-green">Active</span></td><td>5/5</td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Liam O'Brien</td><td style="color:var(--text3)">liam@obrien.ie</td><td>Yearly</td><td><span class="badge badge-green">Active</span></td><td>4/5</td><td><button class="action-btn action-view">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAW MANAGEMENT -->
+      <div id="admintab-draw-mgmt" class="admin-tab-panel hidden">
+        <div class="page-header">
+          <div class="page-title">Draw management</div>
+          <div class="page-sub">Configure, simulate and publish monthly draws.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="draw-config">
+          <div class="section-card">
+            <div class="section-card-title">Draw configuration</div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Random draw</div><div class="toggle-sub">Standard lottery-style</div></div>
+              <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Algorithmic draw</div><div class="toggle-sub">Weighted by score frequency</div></div>
+              <div class="toggle" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Jackpot rollover</div><div class="toggle-sub">If no 5-match winner</div></div>
+              <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div class="toggle-label">Auto-publish results</div><div class="toggle-sub">After admin review</div></div>
+              <div class="toggle" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-card-title">Run draw — April 2026</div>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:12px">2,703 active subscribers eligible. Scheduled: 6 Apr 2026.</div>
+            <div id="sim-result" style="display:none;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:12px">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px">Simulation result</div>
+              <div style="display:flex;gap:8px;justify-content:center">
+                <div class="draw-ball match" style="width:40px;height:40px;font-size:14px">28</div>
+                <div class="draw-ball no-match" style="width:40px;height:40px;font-size:14px">14</div>
+                <div class="draw-ball match" style="width:40px;height:40px;font-size:14px">31</div>
+                <div class="draw-ball no-match" style="width:40px;height:40px;font-size:14px">9</div>
+                <div class="draw-ball match" style="width:40px;height:40px;font-size:14px">34</div>
+              </div>
+              <div style="text-align:center;font-size:12px;color:var(--text2);margin-top:8px">Predicted: 847 × 3-match · 52 × 4-match · 0 × 5-match</div>
+            </div>
+            <button class="sim-btn" onclick="runSimulation()">Run simulation</button>
+            <button class="run-draw-btn" onclick="showToast('Draw published! Results are live.','success')">Publish official draw</button>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Draw history</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th>Numbers</th><th>3-match</th><th>4-match</th><th>5-match</th><th>Jackpot</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Mar 2026</td><td style="font-family:var(--head);font-weight:700">28–15–31–07–34</td><td>847</td><td>52</td><td>0</td><td style="color:var(--gold)">Rolled over</td><td><span class="badge badge-green">Published</span></td></tr>
+                <tr><td>Feb 2026</td><td style="font-family:var(--head);font-weight:700">12–25–38–4–19</td><td>712</td><td>48</td><td>0</td><td style="color:var(--gold)">Rolled over</td><td><span class="badge badge-green">Published</span></td></tr>
+                <tr><td>Jan 2026</td><td style="font-family:var(--head);font-weight:700">8–22–31–15–40</td><td>891</td><td>61</td><td>1</td><td style="color:var(--accent)">Claimed</td><td><span class="badge badge-green">Published</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARITIES -->
+      <div id="admintab-charities" class="admin-tab-panel hidden">
+        <div class="page-header">
+          <div class="page-title">Charity management</div>
+          <div class="page-sub">Add, edit and manage listed charities.</div>
+        </div>
+        <div style="margin-bottom:16px"><button class="btn-primary" onclick="showToast('Add charity form would open here','')">+ Add charity</button></div>
+        <div class="section-card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Charity</th><th>Category</th><th>Subscribers</th><th>Raised (total)</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>Golf for Life Foundation</td><td>Community</td><td>412</td><td style="color:var(--accent)">£24,100</td><td><span class="badge badge-green">Featured</span></td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Macmillan Cancer Support</td><td>Health</td><td>387</td><td style="color:var(--accent)">£22,800</td><td><span class="badge badge-blue">Active</span></td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Mind Mental Health</td><td>Mental health</td><td>301</td><td style="color:var(--accent)">£18,200</td><td><span class="badge badge-blue">Active</span></td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Children in Need</td><td>Children</td><td>198</td><td style="color:var(--accent)">£11,400</td><td><span class="badge badge-blue">Active</span></td><td><button class="action-btn action-view">Edit</button></td></tr>
+                <tr><td>Local Hospice Network</td><td>End of life</td><td>142</td><td style="color:var(--accent)">£8,600</td><td><span class="badge badge-blue">Active</span></td><td><button class="action-btn action-view">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINNERS -->
+      <div id="admintab-winners" class="admin-tab-panel hidden">
+        <div class="page-header">
+          <div class="page-title">Winner verification</div>
+          <div class="page-sub">Review proof submissions and manage payouts.</div>
+        </div>
+        <div class="verification-card">
+          <div class="verif-header">
+            <div class="verif-avatar">JR</div>
+            <div><div class="verif-name">Jamie Robertson</div><div class="verif-match">March 2026 · 3-number match · £210</div></div>
+            <span class="badge badge-gold" style="margin-left:auto">Pending review</span>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Submitted scores (matched highlighted)</div>
+          <div class="verif-scores">
+            <div class="verif-score-pill matched">34 ✓</div>
+            <div class="verif-score-pill matched">28 ✓</div>
+            <div class="verif-score-pill matched">31 ✓</div>
+            <div class="verif-score-pill">22</div>
+            <div class="verif-score-pill">19</div>
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Proof uploaded: <span style="color:var(--blue)">screenshot_march2026.png</span></div>
+          <div class="verif-actions">
+            <button class="action-btn action-approve" onclick="showToast('Winner approved! Payout initiated.','success')">Approve &amp; pay £210</button>
+            <button class="action-btn action-reject" onclick="showToast('Submission rejected. User notified.','')">Reject</button>
+            <button class="action-btn action-view">View proof</button>
+          </div>
+        </div>
+        <div class="verification-card">
+          <div class="verif-header">
+            <div class="verif-avatar" style="background:var(--blueDim);color:var(--blue)">SC</div>
+            <div><div class="verif-name">Sarah Chen</div><div class="verif-match">March 2026 · 4-number match · £580</div></div>
+            <span class="badge badge-gold" style="margin-left:auto">Pending review</span>
+          </div>
+          <div class="verif-scores">
+            <div class="verif-score-pill matched">22 ✓</div>
+            <div class="verif-score-pill matched">15 ✓</div>
+            <div class="verif-score-pill matched">28 ✓</div>
+            <div class="verif-score-pill matched">34 ✓</div>
+            <div class="verif-score-pill">11</div>
+          </div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Proof uploaded: <span style="color:var(--blue)">sarah_proof.png</span></div>
+          <div class="verif-actions">
+            <button class="action-btn action-approve" onclick="showToast('Winner approved! Payout initiated.','success')">Approve &amp; pay £580</button>
+            <button class="action-btn action-reject" onclick="showToast('Submission rejected. User notified.','')">Reject</button>
+            <button class="action-btn action-view">View proof</button>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-title">Payout history</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Winner</th><th>Draw</th><th>Match</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Liam O'Brien</td><td>Jan 2026</td><td>5-match jackpot</td><td style="color:var(--gold);font-weight:500">£28,400</td><td><span class="badge badge-green">Paid</span></td></tr>
+                <tr><td>Jamie Robertson</td><td>Nov 2025</td><td>3-match</td><td style="color:var(--accent)">£130</td><td><span class="badge badge-green">Paid</span></td></tr>
+                <tr><td>Priya Patel</td><td>Oct 2025</td><td>4-match</td><td style="color:var(--accent)">£420</td><td><span class="badge badge-green">Paid</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const charities = [
+  { name: 'Golf for Life Foundation', cat: 'Community', desc: 'Junior golf in underserved communities', raised: '£24,100', icon: '🌍', sel: true },
+  { name: 'Macmillan Cancer Support', cat: 'Health', desc: 'Cancer care and support services', raised: '£22,800', icon: '💚' },
+  { name: 'Mind Mental Health', cat: 'Wellbeing', desc: 'Mental health support and advocacy', raised: '£18,200', icon: '🧠' },
+  { name: 'Children in Need', cat: 'Children', desc: 'Improving lives of children in the UK', raised: '£11,400', icon: '⭐' },
+  { name: 'Local Hospice Network', cat: 'End of life', desc: 'Compassionate end of life care', raised: '£8,600', icon: '🌸' },
+  { name: 'Alzheimer\'s Society', cat: 'Dementia', desc: 'Research and support for dementia', raised: '£6,200', icon: '🔵' },
+];
+
+let selectedCharity = 0;
+
+function renderCharities() {
+  const el = document.getElementById('charity-list');
+  if (!el) return;
+  el.innerHTML = charities.map((c,i) => `
+    <div class="charity-card ${c.sel||i===selectedCharity?'selected':''}" onclick="selectCharity(${i})">
+      <div class="charity-card-img" style="background:var(--accentDim)">${c.icon}</div>
+      <div class="charity-card-name">${c.name}</div>
+      <div class="charity-card-desc">${c.desc}</div>
+      <div class="charity-raised">↑ ${c.raised} raised</div>
+      ${i===selectedCharity?'<div style="font-size:11px;color:var(--accent);margin-top:6px;font-weight:500">✓ Your current charity</div>':''}
+    </div>
+  `).join('');
+}
+
+function selectCharity(i) {
+  selectedCharity = i;
+  renderCharities();
+  showToast(`Charity updated to ${charities[i].name} 💚`, 'success');
+}
+
+function updateContrib(v) {
+  document.getElementById('contrib-pct-label').textContent = v + '%';
+  const amt = (9.99 * v / 100).toFixed(2);
+  document.getElementById('contrib-display').textContent = '£' + amt;
+}
+
+function showScreen(s) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById('screen-' + s).classList.add('active');
+  const nl = document.getElementById('navLinks');
+  if (s === 'dashboard') {
+    nl.innerHTML = '<span class="nav-badge">User account</span><button class="nav-btn nav-btn-ghost" onclick="logout()">Sign out</button>';
+  } else if (s === 'admin') {
+    nl.innerHTML = '<span class="nav-badge" style="background:var(--coralDim);color:var(--coral);border-color:rgba(255,127,92,0.2)">Admin panel</span><button class="nav-btn nav-btn-ghost" onclick="logout()">Sign out</button>';
+  } else {
+    nl.innerHTML = '<button class="nav-btn nav-btn-ghost" onclick="showScreen(\'login\')">Sign in</button><button class="nav-btn nav-btn-solid" onclick="showScreen(\'signup\')">Get started</button>';
+  }
+}
+
+function doSignup() {
+  const name = document.getElementById('su-name').value;
+  if (!name) { showToast('Please enter your name', 'error'); return; }
+  showToast('Account created! Welcome to ParScore 🎉', 'success');
+  setTimeout(() => showScreen('dashboard'), 800);
+}
+
+function doLogin(role) {
+  if (role === 'admin') {
+    showScreen('admin');
+  } else {
+    showToast('Signed in! Welcome back, Jamie 👋', 'success');
+    setTimeout(() => showScreen('dashboard'), 600);
+  }
+}
+
+function logout() {
+  showScreen('landing');
+  showToast('Signed out successfully', '');
+}
+
+function selectPlan(p) {
+  document.getElementById('plan-monthly').classList.toggle('selected', p==='monthly');
+  document.getElementById('plan-yearly').classList.toggle('selected', p==='yearly');
+}
+
+function showDashTab(tab, el) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.add('hidden'));
+  document.getElementById('dashtab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('#screen-dashboard .nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (tab === 'charity') renderCharities();
+}
+
+function showAdminTab(tab, el) {
+  document.querySelectorAll('.admin-tab-panel').forEach(t => t.classList.add('hidden'));
+  document.getElementById('admintab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('#screen-admin .nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+let scores = [
+  {val:34, date:'28 Mar 2026', label:'Latest'},
+  {val:28, date:'21 Mar 2026'},
+  {val:31, date:'14 Mar 2026'},
+  {val:22, date:'7 Mar 2026'},
+  {val:19, date:'1 Mar 2026', label:'Oldest · will be replaced'},
+];
+const ballColors = [
+  ['var(--accentDim)','var(--accent)'],
+  ['var(--blueDim)','var(--blue)'],
+  ['var(--purpleDim)','var(--purple)'],
+  ['var(--goldDim)','var(--gold)'],
+  ['var(--coralDim)','var(--coral)'],
+];
+
+function renderScoreHistory() {
+  const el = document.getElementById('score-history');
+  if (!el) return;
+  el.innerHTML = scores.map((s,i) => `
+    <div class="score-row">
+      <div class="score-rank">#${i+1}</div>
+      <div class="score-ball" style="background:${ballColors[i][0]};color:${ballColors[i][1]}">${s.val}</div>
+      <div class="score-info"><div class="score-val">${s.val} pts</div><div class="score-date">${s.date}</div></div>
+      ${s.label ? `<span class="badge badge-${i===0?'green':'gray'}">${s.label}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+function addScore() {
+  const v = parseInt(document.getElementById('new-score-val').value);
+  const d = document.getElementById('new-score-date').value;
+  if (!v || v < 1 || v > 45) { showToast('Score must be between 1 and 45', 'error'); return; }
+  scores.unshift({val:v, date:d, label:'Latest'});
+  if (scores.length > 5) scores.pop();
+  scores[0].label = 'Latest';
+  if (scores.length === 5) scores[4].label = 'Oldest · will be replaced';
+  renderScoreHistory();
+  showToast(`Score ${v} added! Oldest score replaced.`, 'success');
+}
+
+function runSimulation() {
+  const el = document.getElementById('sim-result');
+  el.style.display = 'block';
+  showToast('Simulation complete — review before publishing', '');
+}
+
+let toastTimer;
+function showToast(msg, type) {
+  const el = document.getElementById('toast');
+  el.className = 'toast ' + type;
+  el.innerHTML = (type==='success'?'<span style="color:var(--accent)">✓</span> ':type==='error'?'<span style="color:var(--coral)">✕</span> ':'<span style="color:var(--blue)">ℹ</span> ') + msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+renderScoreHistory();
+</script>
